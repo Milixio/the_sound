@@ -13,10 +13,13 @@ namespace The_Sound.Systems
         public void Apply(GameState state)
         {
             
-            foreach (var entity in state.GetMovingEntities())
+            foreach (var movingEntity in state.GetMovingEntities())
             {
-                entity.PreviousPosition = entity.Position;
-                entity.Position = entity.NextPosition;
+                if (movingEntity.Position != movingEntity.NextPosition)
+                {
+                    movingEntity.PreviousPosition = movingEntity.Position;
+                    movingEntity.Position = movingEntity.NextPosition;
+                }
             }
         }
     }

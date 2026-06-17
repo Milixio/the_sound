@@ -16,6 +16,7 @@ namespace The_Sound.Core
         {
             State = new GameState();
             EnemyFactory = new EnemyFactory();
+            SoundSystem = new SoundSystem();
             GameRules = new GameRulesSystem();
             MovementSystem = new MovementSystem();
             ApplyMovementSystem = new ApplyMovementSystem();
@@ -42,6 +43,7 @@ namespace The_Sound.Core
 
         public GameState State { get; set; }
         public EnemyFactory EnemyFactory { get; set; }
+        public SoundSystem SoundSystem { get; set; }
         public GameRulesSystem GameRules { get; set; }
         public MovementSystem MovementSystem { get; set; }
         public ApplyMovementSystem ApplyMovementSystem { get; set; }
@@ -91,28 +93,21 @@ namespace The_Sound.Core
         }
         public void Update()
         {
-            State.Sounds.Clear();
             MovementSystem.Update(State);
             CollisionSystem.HandleCollisions(State, MessageBus);
             GameRules.Check(State, MessageBus);
 
+
             ApplyMovementSystem.Apply(State);
 
-
-            if (State.Player.Position != State.Player.PreviousPosition)
-            {
-                State.Sounds.Add(new SoundEvent
-                {
-                    Position = State.Player.Position,
-                    Loudness = 5
-                });
-                MessageBus.Add($"Sounds: {State.Sounds.Count}");
-            }
+            State.Sounds = SoundSystem.Update(State);
+            MessageBus.Add($"Sounds:{State.Sounds.Count}");
 
             foreach (var entity in State.GetMovingEntities())
             {
                 RenderSystem.EraseEntity(entity, State.Map);
             }
+           
 
         }
     }

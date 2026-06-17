@@ -13,7 +13,6 @@ namespace The_Sound.Systems
         {
             if (state.Player.NextPosition == state.Map.Exit)
             {
-                Console.SetCursorPosition(0, 0);
                 messageBus.Add("YOU WIN!!!");
                 state.IsRunning = false;
 
@@ -21,7 +20,6 @@ namespace The_Sound.Systems
 
             if (state.Player.Lives <= 0)
             {
-                Console.SetCursorPosition(0, 0);
                 messageBus.Add("YOU DIED");
                 state.IsRunning = false;
             }

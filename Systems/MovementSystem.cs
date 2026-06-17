@@ -18,11 +18,11 @@ namespace The_Sound.Systems
             MoveEnemies(state);
         }
 
-        public void MoveEntity(MovingEntity entity, Map map)
+        public void MoveEntity(MovingEntity movingEntity, Map map)
         {
-            entity.NextPosition = CalculateNewPosition(
-                entity.Position,
-                entity.Direction,
+            movingEntity.NextPosition = CalculateNewPosition(
+                movingEntity.Position,
+                movingEntity.Direction,
                 map);
         }
         public void MovePlayer(GameState state)

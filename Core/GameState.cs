@@ -16,14 +16,14 @@ namespace The_Sound.Core
             Map = new Map();
         }
         public Map Map { get; set; }
+        public List<SoundEvent> Sounds { get; set; } = new List<SoundEvent>();
 
         public Player Player { get; set; }
         public bool IsRunning { get; set; }
 
         public List<Enemy> Enemies { get; set; } = new List<Enemy>();
-        public List<SoundEvent> Sounds { get; set; } = new List<SoundEvent>();
-
-        public IEnumerable<MovingEntity> GetMovingEntities()
+        
+        public IEnumerable<MovingEntity> GetMovingEntities() // Запомнить
         {
             yield return Player;
 

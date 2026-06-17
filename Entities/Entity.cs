@@ -11,7 +11,6 @@ namespace The_Sound.Entities
    public abstract class Entity
     {
         public Position Position { get; set; }
-        public Position NextPosition { get; set; }
         public Sprite Sprite { get; set; }
     }
 }

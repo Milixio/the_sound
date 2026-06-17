@@ -7,7 +7,7 @@ using The_Sound.Common;
 
 namespace The_Sound.World
 {
-   public class Map
+    public class Map
     {
         public Map()
         {
@@ -27,12 +27,13 @@ namespace The_Sound.World
                 "#   ###  #  ###   #  ###    #",
                 "#     ###    S      ###     E",
                 "#############################"
-                };
+             };
 
             int height = layout.Length;
             int width = layout[0].Length;
 
             Field = new Tile[height, width];
+
 
             for (int y = 0; y < height; y++)
             {
@@ -83,7 +84,6 @@ namespace The_Sound.World
         {
             return Field[pos.Y, pos.X];
         }
-
         public bool IsInside(Position pos)
         {
             return (pos.X >= 0 && pos.X < Width && pos.Y >= 0 && pos.Y < Height);

@@ -10,13 +10,16 @@ namespace The_Sound
     {
         static void Main(string[] args)
         {
+            Console.SetWindowSize(100, 40);
+            Console.SetBufferSize(100, 40);
+
             Console.CursorVisible = false;
             Game game = new Game();
             game.Run();
         }
     }
 
-    class MessageBus
+     public class MessageBus
     {
         private List<string> messages = new List<string>();
 

@@ -11,6 +11,7 @@ namespace The_Sound.Entities
     {
         public Position PreviousPosition { get; set; }
         public Direction Direction { get; set; }
+        public Position NextPosition { get; set; }
         public int Speed { get; set; } = 1;
     }
 }

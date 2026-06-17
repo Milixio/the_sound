@@ -9,15 +9,15 @@ namespace The_Sound.Systems
 {
     class RenderSystem
     {
-        int TileWidth = 2;
-        int TileHeight = 2;
+       private const int TileScreenWidth = 2;
+       private const int TileScreenHeight = 2;
 
-        public Position GetScreenPosition(Position worldPosition)
+        public Position GetScreenPosition(Position worldPosition)                       
         {
             return new Position
             {
-                X = worldPosition.X * TileWidth,
-                Y = worldPosition.Y * TileHeight,
+                X = worldPosition.X * TileScreenWidth,
+                Y = worldPosition.Y * TileScreenHeight,
             };
         }
         public void DrawSprite(Sprite sprite, Position position)
@@ -65,10 +65,10 @@ namespace The_Sound.Systems
 
             RenderEntities(state.GetMovingEntities());
 
-            Console.SetCursorPosition(0, state.Map.Height * TileHeight + 1);
+            Console.SetCursorPosition(0, state.Map.Height * TileScreenHeight + 1); 
             Console.Write($"Lives: {state.Player.Lives}  ");
 
-            int uiY = state.Map.Height * TileHeight + 2;
+            int uiY = state.Map.Height * TileScreenHeight + 2;
 
             foreach (var msg in messageBus.GetAll())
             {
