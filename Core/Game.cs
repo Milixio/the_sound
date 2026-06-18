@@ -23,6 +23,7 @@ namespace The_Sound.Core
             CollisionSystem = new CollisionSystem();
             RenderSystem = new RenderSystem();
             MessageBus = new MessageBus();
+            HearingSystem = new HearingSystem();
 
             State.Player = new Player();
 
@@ -50,6 +51,7 @@ namespace The_Sound.Core
         public CollisionSystem CollisionSystem { get; set; }
         public RenderSystem RenderSystem { get; set; }
         public MessageBus MessageBus { get; set; }
+        public HearingSystem HearingSystem { get; set; }
 
         public void Run()
         {
@@ -100,15 +102,15 @@ namespace The_Sound.Core
 
             ApplyMovementSystem.Apply(State);
 
-            State.Sounds = SoundSystem.Update(State);
-            MessageBus.Add($"Sounds:{State.Sounds.Count}");
+            State.Sounds = SoundSystem.Update(State, MessageBus);
+            
+            HearingSystem.Update(State);
 
             foreach (var entity in State.GetMovingEntities())
             {
                 RenderSystem.EraseEntity(entity, State.Map);
             }
            
-
         }
     }
 }

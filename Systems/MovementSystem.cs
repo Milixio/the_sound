@@ -14,6 +14,8 @@ namespace The_Sound.Systems
     {
         public void Update(GameState state)
         {
+            state.Player.NextPosition = state.Player.Position;
+
             MovePlayer(state);
             MoveEnemies(state);
         }

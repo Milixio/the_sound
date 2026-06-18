@@ -10,9 +10,9 @@ namespace The_Sound.Systems
 {
     public class SoundSystem
     {
-        public List<SoundEvent> Update (GameState state)
+        public List<SoundEvent> Update(GameState state, MessageBus messageBus)
         {
-           var sounds = new List<SoundEvent>();
+            var sounds = new List<SoundEvent>();
 
             if (state.Player.Position != state.Player.PreviousPosition)
             {
@@ -21,6 +21,11 @@ namespace The_Sound.Systems
                     Position = state.Player.Position,
                     Loudness = 5
                 });
+
+                if (state.Sounds.Count > 0)
+                {
+                    messageBus.Add($"Sounds: {sounds.Count}");
+                }
             }
             return sounds;
         }
